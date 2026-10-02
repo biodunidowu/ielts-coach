@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Flame, Radar, Sparkles, Target } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Flame, LayoutGrid, Radar, Sparkles, Target, Timer, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Reveal, Stagger, StaggerItem, CountUp } from "@/components/ui/reveal";
@@ -42,20 +42,24 @@ export default function Home() {
           </div>
         </Reveal>
 
-        {/* Stats — Uxcel-style giant numerals */}
-        <Stagger className="mt-12 grid grid-cols-3 gap-4" gap={0.1}>
+        {/* Stats — pastel tiles with icon chips */}
+        <Stagger className="mt-12 grid gap-4 sm:grid-cols-3" gap={0.1}>
           {[
-            { v: 4, suffix: "", label: "IELTS skills tracked" },
-            { v: 5, suffix: "-min", label: "daily focus sessions", decimals: 0 },
-            { v: 9, suffix: "", label: "max band, one step at a time", decimals: 1 },
+            { v: 4, suffix: "", label: "IELTS skills tracked", sub: "Listening · Reading · Writing · Speaking", bg: "bg-lilac", tile: "bg-white", Icon: LayoutGrid, decimals: 0 },
+            { v: 5, suffix: "-min", label: "daily focus sessions", sub: "One skill. One mission. Daily.", bg: "bg-mint", tile: "bg-white", Icon: Timer, decimals: 0 },
+            { v: 9, suffix: ".0", label: "max band within reach", sub: "One step at a time", bg: "bg-peach", tile: "bg-white", Icon: TrendingUp, decimals: 0 },
           ].map((s) => (
-            <StaggerItem key={s.label}>
-              <div>
-                <p className="text-4xl font-extrabold tracking-tight sm:text-6xl">
+            <StaggerItem key={s.label} className="h-full">
+              <div className={`h-full rounded-[28px] p-6 transition-transform hover:-translate-y-1 ${s.bg}`}>
+                <span className={`grid size-11 place-items-center rounded-2xl ${s.tile}`}>
+                  <s.Icon className="size-5" />
+                </span>
+                <p className="mt-4 text-5xl font-extrabold tracking-tight">
                   <CountUp value={s.v} decimals={s.decimals ?? 0} />
                   {s.suffix}
                 </p>
-                <p className="mt-1 text-sm font-semibold text-ink/50">{s.label}</p>
+                <p className="mt-1 font-extrabold">{s.label}</p>
+                <p className="text-[13px] font-semibold text-ink/50">{s.sub}</p>
               </div>
             </StaggerItem>
           ))}
