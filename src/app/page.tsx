@@ -1,46 +1,16 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Flame, LayoutGrid, Radar, Sparkles, Target, Timer, TrendingUp } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Flame, LayoutGrid, Radar, Target, Timer, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Reveal, Stagger, StaggerItem, CountUp } from "@/components/ui/reveal";
+import { HeroScene } from "@/components/hero-scene";
 
 export default function Home() {
   return (
     <main className="overflow-hidden">
-      {/* Hero */}
-      <section className="mx-auto max-w-6xl px-4 pt-14 sm:px-6 sm:pt-20">
-        <Reveal>
-          <Badge tone="lilac" className="inline-flex items-center gap-1.5 text-[13px]">
-            <Sparkles className="size-3.5" /> Personal IELTS coach — not a question bank
-          </Badge>
-        </Reveal>
-        <Reveal delay={0.08}>
-          <h1 className="mt-5 max-w-3xl text-5xl font-extrabold leading-[1.02] tracking-tight sm:text-7xl">
-            Know your band.
-            <br />
-            Fix your weak spots.
-          </h1>
-        </Reveal>
-        <Reveal delay={0.16}>
-          <p className="mt-5 max-w-xl text-lg leading-8 text-ink/60">
-            Assess → Practice → Get Feedback → Improve. Five focused minutes a day that
-            actually move your score.
-          </p>
-        </Reveal>
-        <Reveal delay={0.24}>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <Link href="/onboarding">
-              <Button size="lg">
-                Start for free <ArrowRight />
-              </Button>
-            </Link>
-            <Link href="/dashboard">
-              <Button size="lg" variant="outline">
-                View dashboard
-              </Button>
-            </Link>
-          </div>
-        </Reveal>
+      <HeroScene />
+
+      {/* Hero copy + stats */}
+      <section className="mx-auto max-w-6xl px-4 pt-12 sm:px-6">
 
         {/* Stats — pastel tiles with icon chips */}
         <Stagger className="mt-12 grid gap-4 sm:grid-cols-3" gap={0.1}>
@@ -67,7 +37,7 @@ export default function Home() {
       </section>
 
       {/* Feature cards — pastel Uxcel panels */}
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <section id="features" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-14 sm:px-6">
         <Stagger className="grid gap-5 md:grid-cols-2" gap={0.12}>
           <StaggerItem className="h-full">
             <div className="h-full rounded-[32px] bg-sun p-8 sm:p-10">
