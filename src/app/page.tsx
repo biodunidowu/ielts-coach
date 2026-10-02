@@ -65,8 +65,8 @@ export default function Home() {
       {/* Feature cards — pastel Uxcel panels */}
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
         <Stagger className="grid gap-5 md:grid-cols-2" gap={0.12}>
-          <StaggerItem>
-            <div className="rounded-[32px] bg-sun p-8 sm:p-10">
+          <StaggerItem className="h-full">
+            <div className="h-full rounded-[32px] bg-sun p-8 sm:p-10">
               <div className="flex items-start justify-between">
                 <h2 className="max-w-[220px] text-3xl font-extrabold leading-tight tracking-tight">
                   Guided, bite-sized practice
@@ -93,8 +93,8 @@ export default function Home() {
               </div>
             </div>
           </StaggerItem>
-          <StaggerItem>
-            <div className="rounded-[32px] bg-peach p-8 sm:p-10">
+          <StaggerItem className="h-full">
+            <div className="h-full rounded-[32px] bg-peach p-8 sm:p-10">
               <div className="flex items-start justify-between">
                 <h2 className="max-w-[220px] text-3xl font-extrabold leading-tight tracking-tight">
                   Feedback that forms habits
