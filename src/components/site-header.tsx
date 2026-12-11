@@ -10,6 +10,7 @@ import { getProfile } from "@/lib/storage";
 
 const NAV = [
   { href: "/dashboard", label: "Dashboard" },
+  { href: "/listening", label: "Listening" },
   { href: "/reading", label: "Reading" },
   { href: "/writing", label: "Writing" },
   { href: "/diagnostic", label: "Diagnostic" },

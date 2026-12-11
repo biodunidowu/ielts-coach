@@ -130,7 +130,8 @@ export function recommendNext(): Recommendation | null {
   if (entries.length === 0) return null;
   entries.sort((a, b) => a[1] - b[1]);
   const [skill, band] = entries[0];
-  const href = skill === "reading" ? "/reading" : skill === "writing" ? "/writing" : "/diagnostic";
+  const href =
+    skill === "reading" ? "/reading" : skill === "writing" ? "/writing" : skill === "listening" ? "/listening" : "/diagnostic";
   const titles: Record<Skill, string> = {
     reading: "Reading — True / False / Not Given",
     writing: "Writing — Task Response",

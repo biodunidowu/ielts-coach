@@ -181,7 +181,7 @@ export default function DashboardPage() {
                   {v !== null ? "practice band" : "no data yet"}
                 </p>
                 <Link
-                  href={s === "reading" ? "/reading" : s === "writing" ? "/writing" : "/diagnostic"}
+                  href={s === "reading" ? "/reading" : s === "writing" ? "/writing" : s === "listening" ? "/listening" : "/diagnostic"}
                   className="mt-3 inline-flex items-center gap-1 rounded-full bg-white px-4 py-2 text-xs font-extrabold transition-transform hover:scale-105 active:scale-95"
                 >
                   Practice <ArrowUpRight className="size-3.5" />
@@ -229,7 +229,7 @@ export default function DashboardPage() {
           <Card className="h-full bg-sun/40">
             <CardHeader>
               <CardTitle>Keep the streak</CardTitle>
-              <CardDescription>Reading + Writing are live. Listening & Speaking land in Phase 3.</CardDescription>
+              <CardDescription>Listening, Reading and Writing are live. Speaking is next.</CardDescription>
             </CardHeader>
             <CardContent className="grid gap-2.5 text-sm font-bold">
               <Link
@@ -252,8 +252,17 @@ export default function DashboardPage() {
                 Writing practice
                 <Badge tone="mint" className="ml-auto">Live</Badge>
               </Link>
+              <Link
+                href="/listening"
+                className="flex items-center gap-3 rounded-2xl bg-white px-4 py-3 transition-transform hover:scale-[1.01] active:scale-[0.99]"
+              >
+                <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-sky">
+                  <Headphones className="size-4" />
+                </span>
+                Listening practice
+                <Badge tone="mint" className="ml-auto">Live</Badge>
+              </Link>
               {[
-                { label: "Listening practice", Icon: Headphones, bg: "bg-sky" },
                 { label: "Speaking practice", Icon: Mic, bg: "bg-lilac" },
               ].map(({ label, Icon, bg }) => (
                 <div
